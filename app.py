@@ -18,6 +18,7 @@ import json
 import os
 import re
 import socket
+import ssl
 import sys
 import threading
 import time
@@ -30,7 +31,35 @@ from ui import FAVICON, PAGE
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
+CA_BUNDLE = os.path.join(BASE_DIR, "cacert.pem")
 DEFAULT_PORT = 8765
+_SSL_CONTEXT = None
+
+
+def ssl_context():
+    """The TLS context used for every outbound request.
+
+    A python.org Python whose "Install Certificates" step was never run has no
+    CA bundle of its own, which is where
+
+        CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate
+        (_ssl.c:1144)
+
+    comes from. So the app does not trust whatever store the interpreter
+    happens to have: it verifies with the cacert.pem that sits next to
+    app.py, which makes the folder work from a pendrive on any machine.
+    """
+    global _SSL_CONTEXT
+    if _SSL_CONTEXT is not None:
+        return _SSL_CONTEXT
+    try:
+        _SSL_CONTEXT = ssl.create_default_context(cafile=CA_BUNDLE)
+    except (OSError, ssl.SSLError):
+        # Bundle missing or unreadable: fall back to the interpreter's store.
+        _SSL_CONTEXT = ssl.create_default_context()
+    return _SSL_CONTEXT
+
+
 
 IDENTITY = (
     "You are Nepali Baabu, an AI chat assistant made by Class 9 L students "
@@ -141,7 +170,7 @@ def _pretty_model(model_id: str) -> str:
 
 def _get_json(url: str, headers: dict) -> dict:
     req = urlrequest.Request(url, headers=headers)
-    with urlrequest.urlopen(req, timeout=25) as response:
+    with urlrequest.urlopen(req, timeout=25, context=ssl_context()) as response:
         return json.load(response)
 
 
@@ -283,7 +312,7 @@ def _post(url: str, headers: dict, payload: dict, timeout: int = 180):
         req.add_header(key, value)
     req.add_header("Content-Type", "application/json")
     req.add_header("Accept", "text/event-stream")
-    return urlrequest.urlopen(req, timeout=timeout)
+    return urlrequest.urlopen(req, timeout=timeout, context=ssl_context())
 
 
 def stream_nvidia(api_key: str, model_id: str, messages: list, system: str, temperature: float = 0.7):

@@ -1,0 +1,35 @@
+{
+  "nvidia": {
+    "api_key": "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"
+  },
+  "google": {
+    "api_key": "AQ.Ab8RN6JcCaSz-Fba27dR-uDWJ1S8G59MFx5CABKuZrfqf-rPEQ"
+  },
+  "port": 8765,
+  "models": [
+    {
+      "id": "gemini-3.5-flash-lite",
+      "label": "Gemini 3.5 Flash Lite",
+      "provider": "google",
+      "note": "Quickest replies"
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "label": "Gemini 3.5 Flash",
+      "provider": "google",
+      "note": "Thinking answers"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "label": "Nemotron 3.5 Lightning",
+      "provider": "nvidia",
+      "note": "Runs on NVIDIA"
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "label": "Nemotron 3 Ultra",
+      "provider": "nvidia",
+      "note": "Larger NVIDIA model"
+    }
+  ]
+}

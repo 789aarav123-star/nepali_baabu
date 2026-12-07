@@ -1,0 +1,29 @@
+{
+  "nvidia": {
+    "api_key": "paste-your-nvidia-nvapi-key-here"
+  },
+  "google": {
+    "api_key": "paste-your-google-ai-studio-key-here"
+  },
+  "port": 8765,
+  "models": [
+    {
+      "id": "gemini-3.5-flash-lite",
+      "label": "Gemini 3.5 Flash Lite",
+      "provider": "google",
+      "note": "Quickest replies"
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "label": "Gemini 3.5 Flash",
+      "provider": "google",
+      "note": "Thinking answers"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "label": "Nemotron 3.5 Lightning",
+      "provider": "nvidia",
+      "note": "Runs on NVIDIA"
+    }
+  ]
+}

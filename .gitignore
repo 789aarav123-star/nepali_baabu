@@ -1,0 +1,6 @@
+# API keys live here - never publish this file
+config.json
+
+__pycache__/
+*.pyc
+.DS_Store

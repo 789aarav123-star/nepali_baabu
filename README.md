@@ -170,3 +170,13 @@ root.mainloop()
 - No repeating the question back, and no closing summaries that restate what you just said.
 - At most one follow-up question or offer at the end, and only if it's useful.
 - Admit mistakes quickly and fix them without over-apologizing.
+
+# Behave END__________________
+
+
+
+#APIs
+
+GK_1 : AQ.Ab8RN6IAviAuPmp0WCWCQ6CCZ-MxlNUWm9GmsV7ChrN-xr7PoA
+GK_2 : AQ.Ab8RN6Jg9MjukB24VD1jwsllfuiT1CXHj6fU4DZExhgtnkcSWQ
+NVK_1 : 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
